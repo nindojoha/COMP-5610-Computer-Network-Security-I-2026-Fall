@@ -5,6 +5,7 @@ import CurrentDateTime from './CurrentDateTime.jsx'
 import { toLocalDateTime } from './localDateTime.js'
 import GpaCalculator from './GpaCalculator.jsx'
 import CitationGenerator from './CitationGenerator.jsx'
+import DegreeProgressTracker from './DegreeProgressTracker.jsx'
 import './App.css'
 
 const tools = [
@@ -16,6 +17,7 @@ const tools = [
   { name: 'Saved chats', icon: 'bookmark' },
   { name: 'GPA Calculator', icon: 'calculator' },
   { name: 'Citation Generator', icon: 'citation' },
+  { name: 'Degree Progress', icon: 'degree' },
 ]
 
 const initialTasks = [
@@ -92,6 +94,14 @@ const iconPaths = {
       {/* Document outline */}
       <rect x="5" y="3" width="14" height="18" rx="2" />
       <path d="M8 8h8M8 12h8M8 16h5" />
+    </>
+  ),
+  degree: (
+    <>
+      {/* Graduation cap icon */}
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      <path d="M22 9v7" />
     </>
   ),
 }
@@ -475,7 +485,9 @@ function App() {
         </div>
       </aside>
 
-      {activeTool === 'GPA Calculator' ? (
+      {activeTool === 'Degree Progress' ? (
+        <DegreeProgressTracker />
+      ) : activeTool === 'GPA Calculator' ? (
         <GpaCalculator />
       ) : activeTool === 'Citation Generator' ? (
         <CitationGenerator />
