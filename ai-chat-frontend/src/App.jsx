@@ -3,6 +3,7 @@ import CalendarView from './Calendar.jsx'
 import Auth from './Auth.jsx'
 import CurrentDateTime from './CurrentDateTime.jsx'
 import { toLocalDateTime } from './localDateTime.js'
+import GpaCalculator from './GpaCalculator.jsx'
 import './App.css'
 
 const tools = [
@@ -12,6 +13,7 @@ const tools = [
   { name: 'Code assistant', icon: 'code' },
   { name: 'Files', icon: 'folder' },
   { name: 'Saved chats', icon: 'bookmark' },
+  { name: 'GPA Calculator', icon: 'calculator' },
 ]
 
 const initialTasks = [
@@ -74,6 +76,13 @@ const iconPaths = {
     <>
       <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
       <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" />
+    </>
+  ),
+  calculator: (
+    <>
+      {/* Calculator outline */}
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2" />
     </>
   ),
 }
@@ -457,7 +466,9 @@ function App() {
         </div>
       </aside>
 
-      {activeTool === 'Calendar' ? (
+      {activeTool === 'GPA Calculator' ? (
+        <GpaCalculator />
+      ) : activeTool === 'Calendar' ? (
         <main className="calendar-panel">
           <CalendarView onUnauthorized={handleUnauthorized} />
         </main>
