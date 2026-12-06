@@ -4,6 +4,7 @@ import Auth from './Auth.jsx'
 import CurrentDateTime from './CurrentDateTime.jsx'
 import { toLocalDateTime } from './localDateTime.js'
 import GpaCalculator from './GpaCalculator.jsx'
+import CitationGenerator from './CitationGenerator.jsx'
 import './App.css'
 
 const tools = [
@@ -14,6 +15,7 @@ const tools = [
   { name: 'Files', icon: 'folder' },
   { name: 'Saved chats', icon: 'bookmark' },
   { name: 'GPA Calculator', icon: 'calculator' },
+  { name: 'Citation Generator', icon: 'citation' },
 ]
 
 const initialTasks = [
@@ -83,6 +85,13 @@ const iconPaths = {
       {/* Calculator outline */}
       <rect x="5" y="3" width="14" height="18" rx="2" />
       <path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2" />
+    </>
+  ),
+  citation: (
+    <>
+      {/* Document outline */}
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M8 8h8M8 12h8M8 16h5" />
     </>
   ),
 }
@@ -468,6 +477,8 @@ function App() {
 
       {activeTool === 'GPA Calculator' ? (
         <GpaCalculator />
+      ) : activeTool === 'Citation Generator' ? (
+        <CitationGenerator />
       ) : activeTool === 'Calendar' ? (
         <main className="calendar-panel">
           <CalendarView onUnauthorized={handleUnauthorized} />
